@@ -41,6 +41,14 @@ class TestCreateTrack:
 
 
 class TestCreateAudio:
+    def test_external_audio_roundtrip(self):
+        path = "../Samples/鼓 loop.wav"
+        audio = Utility.create_audio(path, 48000, 2, 5.0, external=True)
+
+        restored = Audio.from_xml(audio.to_xml())
+        assert restored.file.external is True
+        assert restored.file.path == path
+
     def test_creates_audio(self):
         audio = Utility.create_audio("vocals.wav", 48000, 1, 30.0)
 

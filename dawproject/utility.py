@@ -55,7 +55,8 @@ class Utility:
 
     @staticmethod
     def create_audio(
-        relative_path: str, sample_rate: int, channels: int, duration: float
+        relative_path: str, sample_rate: int, channels: int, duration: float,
+        external: bool = False,
     ) -> Audio:
         """Create an Audio timeline element.
 
@@ -64,13 +65,14 @@ class Utility:
             sample_rate: Sample rate in Hz.
             channels: Number of audio channels.
             duration: Duration in seconds.
+            external: Whether the file lives outside the project archive.
 
         Returns:
             A new Audio instance.
         """
         audio = Audio(
             time_unit=TimeUnit.SECONDS,
-            file=FileReference(path=relative_path, external=False),
+            file=FileReference(path=relative_path, external=external),
             sample_rate=sample_rate,
             channels=channels,
             duration=duration,
